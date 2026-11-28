@@ -118,8 +118,8 @@ h2{font-family:var(--font-serif);letter-spacing:-.01em;color:var(--fg);margin:0;
 @keyframes draw-in{from{background-size:0% 1px}}
 @keyframes emph-in{from{color:var(--text)}}
 @keyframes fade-in{from{opacity:0}}
-.main{animation:wipe-in 1.8s cubic-bezier(.45,.05,.35,1) backwards}
-.dotted,.rot{animation:draw-in 1.2s var(--ease) 1.6s backwards,emph-in 1.2s var(--ease) 1.6s backwards}
+.main{animation:wipe-in .9s var(--ease) backwards}
+.dotted,.rot{animation:draw-in .7s var(--ease) .6s backwards,emph-in .7s var(--ease) .6s backwards}
 html.arrived .main{animation:fade-in .28s ease backwards}
 html.arrived .dotted,html.arrived .rot{animation:none}
 @media (prefers-reduced-motion:reduce){.main,.dotted,.rot{animation:none!important}}

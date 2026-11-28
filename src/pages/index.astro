@@ -84,8 +84,7 @@ import Links from '../components/Links.astro';
     const armIdle = () => { clearTimeout(idle); idle = setTimeout(goHome, 12000); };
     let auto = !reduce;
     (async () => {
-      // Wait for the arrival intro (wipe, then underlines) to finish before the word starts changing.
-      await sleep(document.documentElement.classList.contains('arrived') ? 1800 : 3600);
+      await sleep(1800);
       for (let k = 1; k <= words.length && auto; k++) {
         i = k % words.length;
         await retype(words[i]);

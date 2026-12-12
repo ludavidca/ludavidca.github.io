@@ -138,31 +138,12 @@ const sizes = '(max-width: 600px) calc(200vw - 5rem), (max-width: 720px) calc(10
     const same = (p, q) => p.a === q.a && p.b === q.b && Math.abs(p.s - q.s) < 0.002 && Math.abs(p.w - q.w) < 0.002;
     // fade: seconds for the photo crossfade; page colours follow a touch faster.
     // Day <-> night is one quick change: photo, background and text all move together over FLIP seconds.
-    const FLIP = 1.3, REVEAL = 650;
-    // The intro's colour animations (underlined words firming up) would override the colour change and jump.
-    const endIntro = () => document.getAnimations?.().forEach((a) => { if (/^(emph-in|draw-in)$/.test(a.animationName)) a.finish(); });
-    const show = async (st, fade = 2, { reveal = false } = {}) => {
+    const FLIP = 1.3;
+    const show = async (st, fade = 2) => {
       const my = ++token;
       await Promise.all(needed(st).map(ready));
       if (my !== token) return;
       const flip = shown.tod !== st.tod && !reduce;
-      if (flip) endIntro();
-      // The sun/moon button: the new light spreads out in a circle from the button. Any crossfade between a light
-      // and a dark page has a washed-out moment where text and background are the same grey (it reads as a flash);
-      // here every point on screen is either fully old or fully new, so text stays readable the whole time.
-      if (flip && reveal && document.startViewTransition) {
-        clearTimeout(fadeT); clearTimeout(schemeT);
-        root.classList.remove('scene-fade'); root.style.removeProperty('--ink-ease'); snap.style.display = 'none';
-        const b = todBtn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
-        const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        shown = st;
-        const vt = document.startViewTransition(() => { render(st); S.paint(st); sync(); });
-        vt.ready.then(() => root.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-          { duration: REVEAL, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
-        )).catch(() => {});
-        return;
-      }
       const dur = (flip ? FLIP : fade) * 1000;
       root.style.setProperty('--fade', `${((flip ? dur : dur * 0.9) / 1000).toFixed(2)}s`);
       if (!same(st, shown) && !reduce) {
@@ -215,7 +196,7 @@ const sizes = '(max-width: 600px) calc(200vw - 5rem), (max-width: 720px) calc(10
       const next = todBtn.dataset.tod === 'night' ? 'day' : 'night';
       todBtn.dataset.tod = next;
       S.setPref({ ...S.pref(), tod: next });
-      show(S.current(), 2, { reveal: true });
+      show(S.current());
     });
     document.addEventListener('click', (e) => { if (!bc.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bc.classList.contains('open')) { setOpen(false); seasonBtn.focus(); } });
@@ -311,6 +292,4 @@ const sizes = '(max-width: 600px) calc(200vw - 5rem), (max-width: 720px) calc(10
   #bc-cycle .i-play{display:block;transform:translateX(1px)}
   .bc.cycling #bc-cycle .i-play{display:none}.bc.cycling #bc-cycle .i-stop{display:block}
   @media (prefers-reduced-motion:reduce){.bc,.bc-opts{transition:none}}
-  /* Day/night reveal (see show()): the new page is uncovered by a growing circle, the old one stays put underneath */
-  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 </style>

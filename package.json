@@ -11,7 +11,8 @@
     "photos": "node scripts/import-photos.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "check": "astro check"
+    "check": "astro check",
+    "photos:check": "node scripts/check-photos.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

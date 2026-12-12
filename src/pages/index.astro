@@ -8,7 +8,6 @@ import Links from '../components/Links.astro';
 ---
 <Base>
   <SceneBanner />
-  <p class="bnr-cap" id="bnr-cap">Vermilion Lakes, Banff<span id="cap-when"></span><span class="cap-auto" id="cap-auto"> · changes with your calendar and clock</span></p>
 
   <div class="titlebar">
     <h1>Hi, I'm David.</h1>
@@ -48,19 +47,6 @@ import Links from '../components/Links.astro';
     for (const [y, m, text] of SCHEDULE) if (now >= new Date(y, m - 1, 1)) msg = text;
     const hire = document.getElementById('hire');
     if (msg === null) hire.remove(); else document.getElementById('hire-text').textContent = msg;
-  }
-
-  // Banner caption: names the place and the scene on screen, and keeps up as the scene changes.
-  {
-    const root = document.documentElement, when = document.getElementById('cap-when'), auto = document.getElementById('cap-auto');
-    const cap = () => {
-      const s = root.dataset.season, t = root.dataset.tod;
-      when.textContent = s ? ` · ${s}, by ${t === 'night' ? 'night' : 'day'}` : '';
-      const p = window.Scene?.pref?.() || {};
-      auto.hidden = !!(p.season || p.tod);
-    };
-    cap();
-    new MutationObserver(cap).observe(root, { attributes: true, attributeFilter: ['data-season', 'data-tod'] });
   }
 
   // Audience word: "domain experts" is home. One pass through the examples on load,

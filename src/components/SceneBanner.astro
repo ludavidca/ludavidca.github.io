@@ -255,19 +255,16 @@ const sizes = '(max-width: 600px) calc(200vw - 5rem), (max-width: 720px) calc(10
     const preloadFlip = () => idle(() => needed({ ...shown, w: 0.5 }).forEach(ready));
     if (document.readyState === 'complete') preloadFlip(); else addEventListener('load', preloadFlip, { once: true });
 
-    // One-time hint on mouse devices: ~4 s after load (once the intro is done) the controls fade in for 3 s.
-    // Skipped if the visitor has already found them (hovered or focused the banner) or saw the hint before.
+    // Hint on mouse devices: on the first page of each visit, once the page has wiped in, the controls
+    // show for 2 s and fade, so people know the photo can change. Skipped if the visitor is already on the photo.
     try {
-      if (matchMedia('(hover: hover)').matches && !localStorage.getItem('bc-hint')) {
-        let found = false;
-        const seen = () => { found = true; try { localStorage.setItem('bc-hint', '1'); } catch {} };
-        bnr.addEventListener('pointerenter', seen, { once: true });
-        bnr.addEventListener('focusin', seen, { once: true });
+      if (matchMedia('(hover: hover)').matches && !sessionStorage.getItem('bc-hint')) {
+        sessionStorage.setItem('bc-hint', '1');
         setTimeout(() => {
-          if (found) return;
-          seen(); bc.classList.add('hint');
-          setTimeout(() => bc.classList.remove('hint'), 3000);
-        }, 4000);
+          if (bnr.matches(':hover')) return;
+          bc.classList.add('hint');
+          setTimeout(() => bc.classList.remove('hint'), 2000);
+        }, 900);
       }
     } catch {}
 

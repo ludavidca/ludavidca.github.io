@@ -37,7 +37,7 @@ export const jobs = [
     url: "https://www.8090.ai/",
     role: "Member of Technical Staff",
     when: "Sep – Dec 2026",
-    d: "Drove the US launch of a multi-billion-dollar eye health company's quoting platform and rebuilt its LLM product matching, cutting quote turnaround from days to hours.",
+    d: "Drove the US launch of a NYSE-listed eye health company's quoting platform and rebuilt its LLM product matching, cutting quote turnaround from days to hours.",
   },
   {
     co: "Cognichip AI",

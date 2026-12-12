@@ -230,6 +230,11 @@ const sizes = '(max-width: 600px) calc(200vw - 5rem), (max-width: 720px) calc(10
     bnr.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') warm(); });
     bc.addEventListener('pointerdown', warm);
     bnr.addEventListener('focusin', warm);
+    // The other half of day/night for the season on screen loads (and decodes) once the page is idle,
+    // so the first sun/moon tap doesn't wait on the network.
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
+    const preloadFlip = () => idle(() => needed({ ...shown, w: 0.5 }).forEach(ready));
+    if (document.readyState === 'complete') preloadFlip(); else addEventListener('load', preloadFlip, { once: true });
 
     // One-time hint on mouse devices: ~4 s after load (once the intro is done) the controls fade in for 3 s.
     // Skipped if the visitor has already found them (hovered or focused the banner) or saw the hint before.

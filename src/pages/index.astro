@@ -27,7 +27,7 @@ import Links from '../components/Links.astro';
   <section class="xp">
     <div class="xp-head">
       <h2>Experience</h2>
-      <a class="hire dotted" id="hire" href={person.resume} target="_blank" rel="noopener"><span id="hire-text">{hiringSchedule[0][2]}</span><span class="sr">: resume (opens in a new tab)</span></a>
+      <a class="hire dotted" id="hire" href={`mailto:${person.email}`}><span id="hire-text">{hiringSchedule[0][2]}</span><span class="sr">: email {person.email}</span></a>
     </div>
     <ul class="exp">
       {jobs.map((j) => (

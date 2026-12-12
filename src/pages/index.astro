@@ -20,11 +20,11 @@ import Links from '../components/Links.astro';
 
   <p>I study Management Engineering and Computing at Waterloo, where I led the <a class="dotted" href="https://uwblueprint.org/" target="_blank" rel="noopener">UW Blueprint</a> team building the driver management system for <a class="dotted" href="https://www.food4kids.ca/" target="_blank" rel="noopener">Food4Kids</a> Waterloo Region, which now supports meal deliveries for 5,000+ people across 154 schools. Outside of work, I love to cook, read, and travel.</p>
 
-  <details class="xp" open>
-    <summary>
-      <span class="xp-l"><h2>Experience</h2><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <section class="xp">
+    <div class="xp-head">
+      <h2>Experience</h2>
       <span class="hire" id="hire">{hiringSchedule[0][2]}</span>
-    </summary>
+    </div>
     <ul class="exp">
       {jobs.map((j) => (
         <li>
@@ -36,7 +36,7 @@ import Links from '../components/Links.astro';
         </li>
       ))}
     </ul>
-  </details>
+  </section>
 </Base>
 
 <script is:inline define:vars={{ SCHEDULE: hiringSchedule, words: audiences }}>

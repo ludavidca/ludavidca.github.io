@@ -57,20 +57,11 @@ p{color:var(--text);margin-block:.5rem .8rem;font-size:.94rem;font-weight:410;li
 .links a::after{content:attr(data-tip);position:absolute;top:calc(100% + 2px);left:50%;transform:translate(-50%,-4px);z-index:10;white-space:nowrap;font-size:.72rem;letter-spacing:0;padding:4px 8px;border-radius:6px;background:var(--fg);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 .links a:hover::after,.links a:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 
-/* Experience: collapsible list under the intro */
+/* Experience: list under the intro */
 h2{font-family:var(--font-serif);letter-spacing:-.01em;color:var(--fg);margin:0;font-size:22px;font-weight:525;line-height:1.7;display:inline}
 .xp{margin:1.6rem 0 0}
-.xp summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.15rem 1rem;padding:.25rem 0;user-select:none}
-.xp-l{display:inline-flex;align-items:center;gap:.4rem}
+.xp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.15rem 1rem;padding:.25rem 0;margin-bottom:.6rem}
 .hire{font-size:.94rem;font-weight:410;color:var(--text)}
-.xp summary::-webkit-details-marker{display:none}
-.xp summary:hover h2,.xp summary:hover .chev{color:var(--accent)}
-.xp summary:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
-.chev{width:17px;height:17px;flex:none;color:var(--fg);transition:transform .45s cubic-bezier(.65,0,.35,1),color .2s;transform-origin:50% 50%}
-.xp[open] .chev{transform:rotate(90deg)}
-.xp[open] .exp{animation:xpIn .45s cubic-bezier(.22,1,.36,1)}
-@keyframes xpIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.xp[open] .exp{margin-top:.6rem}
 .exp{list-style:none;margin:0;padding:0}
 .exp li{margin:0 0 1.1rem}
 .exp .row{line-height:1.5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1rem}
@@ -107,7 +98,7 @@ h2{font-family:var(--font-serif);letter-spacing:-.01em;color:var(--fg);margin:0;
 @media (max-width:360px){.lead{min-height:3.2em}}
 /* Narrow phones: tighter icons so the title row usually still fits; if it wraps, the icons stay right-aligned */
 @media (max-width:380px){.links a{width:29px;height:32px}}
-@media (prefers-reduced-motion:reduce){.rot,.chev{transition:none}.caret.on,.xp[open] .exp{animation:none}}
+@media (prefers-reduced-motion:reduce){.rot{transition:none}.caret.on{animation:none}}
 
 /* Arrival: the page wipes in slowly left to right through a soft mask; once it's in, the underlines draw
    themselves in and the underlined words firm up from body text to bold.

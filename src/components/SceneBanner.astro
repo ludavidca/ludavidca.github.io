@@ -141,7 +141,7 @@ const sizes = '(max-width: 600px) calc(200vw - 5rem), (max-width: 720px) calc(10
     const FLIP = 1.3, REVEAL = 650;
     // The intro's colour animations (underlined words firming up) would override the colour change and jump.
     const endIntro = () => document.getAnimations?.().forEach((a) => { if (/^(emph-in|draw-in)$/.test(a.animationName)) a.finish(); });
-    const show = async (st, fade = 2, { reveal = false, origin = todBtn } = {}) => {
+    const show = async (st, fade = 2, { reveal = false } = {}) => {
       const my = ++token;
       await Promise.all(needed(st).map(ready));
       if (my !== token) return;
@@ -153,7 +153,7 @@ const sizes = '(max-width: 600px) calc(200vw - 5rem), (max-width: 720px) calc(10
       if (flip && reveal && document.startViewTransition) {
         clearTimeout(fadeT); clearTimeout(schemeT);
         root.classList.remove('scene-fade'); root.style.removeProperty('--ink-ease'); snap.style.display = 'none';
-        const b = origin.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+        const b = todBtn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
         const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
         shown = st;
         const vt = document.startViewTransition(() => { render(st); S.paint(st); sync(); });
@@ -208,19 +208,15 @@ const sizes = '(max-width: 600px) calc(200vw - 5rem), (max-width: 720px) calc(10
       show(S.current());
       setTimeout(() => setOpen(false), b.dataset.k === 'auto' ? 350 : 700);
     });
-    // Day/night, from this button or the sun/moon in the header (the new light spreads out from whichever was pressed).
-    const flip = (origin = todBtn) => {
+    todBtn.addEventListener('click', () => {
       stopCycle();
       // Flip the icon on this frame, before the photos and colours start moving, so the click registers at once.
       // Read the target from the button so quick double taps toggle back and forth.
       const next = todBtn.dataset.tod === 'night' ? 'day' : 'night';
       todBtn.dataset.tod = next;
       S.setPref({ ...S.pref(), tod: next });
-      show(S.current(), 2, { reveal: true, origin });
-      return next;
-    };
-    todBtn.addEventListener('click', () => flip());
-    S.flip = flip;
+      show(S.current(), 2, { reveal: true });
+    });
     document.addEventListener('click', (e) => { if (!bc.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bc.classList.contains('open')) { setOpen(false); seasonBtn.focus(); } });
 

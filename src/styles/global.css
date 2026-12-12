@@ -50,18 +50,12 @@ p{color:var(--text);margin-block:.5rem .8rem;font-size:.94rem;font-weight:410;li
 .titlebar .links,.vhead .links{margin-left:auto;align-self:center;position:relative;top:-3px}
 /* Centring on the letters: see the text-box rules at the end of this file */
 .links{justify-content:flex-end;align-items:center;display:flex;gap:4px;margin:-10px -10px -10px 0}
-.links button{font:inherit;border:0;padding:0;margin:0;background:none;cursor:pointer}
-.links a,.links button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--fg);transition:opacity .2s}
-.links a:hover,.links button:hover{color:var(--accent);opacity:.8}
+.links a{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--fg);transition:opacity .2s}
+.links a:hover{color:var(--accent);opacity:.8}
 .links a[aria-current="page"]{opacity:.45}
 .links svg{width:19px;height:19px}
-/* Sun by day, moon at night (the page's current light) */
-.links .tod svg{display:none;width:18px;height:18px}
-.links .tod[data-tod=day] .i-sun,.links .tod[data-tod=night] .i-moon{display:block}
-/* Day/night reveal: the new page is uncovered by a growing circle, the old one stays put underneath */
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-.links a::after,.links button::after{content:attr(data-tip);position:absolute;top:calc(100% + 2px);left:50%;transform:translate(-50%,-4px);z-index:10;white-space:nowrap;font-size:.72rem;letter-spacing:0;padding:4px 8px;border-radius:6px;background:var(--fg);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
-.links a:hover::after,.links a:focus-visible::after,.links button:hover::after,.links button:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.links a::after{content:attr(data-tip);position:absolute;top:calc(100% + 2px);left:50%;transform:translate(-50%,-4px);z-index:10;white-space:nowrap;font-size:.72rem;letter-spacing:0;padding:4px 8px;border-radius:6px;background:var(--fg);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.links a:hover::after,.links a:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 
 /* Experience: list under the intro */
 h2{font-family:var(--font-serif);letter-spacing:-.01em;color:var(--fg);margin:0;font-size:22px;font-weight:525;line-height:1.7;display:inline}
@@ -104,16 +98,13 @@ h2{font-family:var(--font-serif);letter-spacing:-.01em;color:var(--fg);margin:0;
   .vtitle{gap:.6rem}
   .vhead .name{white-space:nowrap}
   .links{gap:0;margin-right:-6px}
-  .links a,.links button{width:32px;height:32px}
-  .links svg,.links .tod svg{width:16px;height:16px}
+  .links a{width:32px;height:32px}
+  .links svg{width:16px;height:16px}
 }
 /* Very narrow phones: keep room for the longest rotating word so the page height never changes after load */
 @media (max-width:360px){.lead{min-height:3.2em}}
 /* Narrow phones: tighter icons so the title row usually still fits; if it wraps, the icons stay right-aligned */
-@media (max-width:380px){.links a,.links button{width:29px;height:32px}}
-/* Narrow phones: the header keeps one row. On the home page the banner's sun/moon is always showing on touch
-   screens, so the header one steps aside; on other pages the link to the page you're already on does. */
-@media (max-width:400px){.titlebar .tod,.links a[aria-current="page"]{display:none}}
+@media (max-width:380px){.links a{width:29px;height:32px}}
 @media (prefers-reduced-motion:reduce){.rot{transition:none}.caret.on{animation:none}}
 
 /* Arrival: the page wipes in slowly left to right through a soft mask; once it's in, the underlines draw

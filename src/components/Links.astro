@@ -10,34 +10,4 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <a href={`mailto:${person.email}`} data-tip={person.email} aria-label={`Email ${person.email}`}><Icon name="email" /></a>
   <a href="https://www.linkedin.com/in/davidjylu/" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn (opens in a new tab)"><Icon name="linkedin" /></a>
   <a href="https://github.com/ludavidca" target="_blank" rel="noopener" data-tip="GitHub" aria-label="GitHub (opens in a new tab)"><Icon name="github" /></a>
-  <button type="button" class="tod" id="tod" data-tip="Switch to night" aria-label="Switch to night"><Icon name="sun" class="i-sun" /><Icon name="moon" class="i-moon" /></button>
 </nav>
-
-<script is:inline>
-  // Sun/moon: shows the page's current light; a press switches day <-> night. On the home page the banner
-  // handles it (photo and page change together); elsewhere the page colours change on their own.
-  {
-    const S = window.Scene, root = document.documentElement, btn = document.getElementById('tod');
-    const sync = () => {
-      const night = root.dataset.tod === 'night', t = night ? 'Switch to day' : 'Switch to night';
-      btn.dataset.tod = night ? 'night' : 'day'; btn.dataset.tip = t; btn.setAttribute('aria-label', t);
-    };
-    sync();
-    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-tod'] });
-    btn.addEventListener('click', () => {
-      if (S.flip) { S.flip(btn); return; }
-      const next = root.dataset.tod === 'night' ? 'day' : 'night';
-      btn.dataset.tod = next;
-      S.setPref({ ...S.pref(), tod: next });
-      const st = S.current();
-      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { S.paint(st); return; }
-      const b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
-      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      const vt = document.startViewTransition(() => S.paint(st));
-      vt.ready.then(() => root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
-      )).catch(() => {});
-    });
-  }
-</script>

@@ -8,7 +8,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "photos": "node scripts/import-photos.mjs"
+    "photos": "node scripts/import-photos.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -16,5 +19,14 @@
     "@fontsource-variable/newsreader": "^5.3.0",
     "astro": "^7.4.13",
     "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
   }
 }

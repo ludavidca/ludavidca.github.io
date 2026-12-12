@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import SceneBanner from '../components/SceneBanner.astro';
-import { audiences, hiringSchedule, jobs } from '../data/site';
+import { audiences, hiringSchedule, jobs, person } from '../data/site';
 
 const home = audiences[0];
 import Links from '../components/Links.astro';
 ---
 <Base>
   <SceneBanner />
+  <p class="bnr-cap" id="bnr-cap">Vermilion Lakes, Banff<span id="cap-when"></span><span class="cap-auto" id="cap-auto"> · changes with your calendar and clock</span></p>
 
   <div class="titlebar">
     <h1>Hi, I'm David.</h1>
@@ -16,14 +17,14 @@ import Links from '../components/Links.astro';
 
   <p class="lead">I build software for <button class="rot" id="rot" type="button" aria-label={`${home}. Click to see examples.`}><span class="rot-word" id="rot-word">{home}</span><span class="caret" id="caret" aria-hidden="true"></span></button>.</p>
 
-  <p>I work on AI systems and backend infrastructure. Right now I'm at <a class="dotted" href="https://www.8090.ai/" target="_blank" rel="noopener">8090</a>, building tools for surgical sales reps at a global eye health company. Before that, I shipped Plan Mode at <a class="dotted" href="https://www.cognichip.ai/" target="_blank" rel="noopener">Cognichip</a>, an agentic IDE for chip design backed by <a class="dotted" href="https://www.cognichip.ai/news/seligman-ventures-leads-cognichips-60m-series-a-to-back-physics-informed-ai-for-chip-design-intel-ceo-lip-bu-tan-and-seligman-ventures-umesh-padval-join-the-board" target="_blank" rel="noopener">Intel's CEO</a>, and built LLM pipelines across 150,000+ grocery items at <a class="dotted" href="https://www.loblawdigital.co/" target="_blank" rel="noopener">Loblaws</a>.</p>
+  <p>I work on AI systems and backend infrastructure, most recently at <a class="dotted" href="https://www.8090.ai/" target="_blank" rel="noopener">8090</a>. Before that I was at <a class="dotted" href="https://www.cognichip.ai/" target="_blank" rel="noopener">Cognichip</a>, an agentic IDE for chip design backed by <a class="dotted" href="https://www.cognichip.ai/news/seligman-ventures-leads-cognichips-60m-series-a-to-back-physics-informed-ai-for-chip-design-intel-ceo-lip-bu-tan-and-seligman-ventures-umesh-padval-join-the-board" target="_blank" rel="noopener">Intel's CEO</a>, and at <a class="dotted" href="https://www.loblawdigital.co/" target="_blank" rel="noopener">Loblaw Digital</a>.</p>
 
   <p>I study Management Engineering and Computing at Waterloo, where I led the <a class="dotted" href="https://uwblueprint.org/" target="_blank" rel="noopener">UW Blueprint</a> team building the driver management system for <a class="dotted" href="https://www.food4kids.ca/" target="_blank" rel="noopener">Food4Kids</a> Waterloo Region, which now supports meal deliveries for 5,000+ people across 154 schools. Outside of work, I love to cook, read, and travel.</p>
 
   <section class="xp">
     <div class="xp-head">
       <h2>Experience</h2>
-      <span class="hire" id="hire">{hiringSchedule[0][2]}</span>
+      <a class="hire dotted" id="hire" href={person.resume} target="_blank" rel="noopener"><span id="hire-text">{hiringSchedule[0][2]}</span><span class="sr">: resume (opens in a new tab)</span></a>
     </div>
     <ul class="exp">
       {jobs.map((j) => (
@@ -46,7 +47,20 @@ import Links from '../components/Links.astro';
     let msg = SCHEDULE[0][2];
     for (const [y, m, text] of SCHEDULE) if (now >= new Date(y, m - 1, 1)) msg = text;
     const hire = document.getElementById('hire');
-    if (msg === null) hire.remove(); else hire.textContent = msg;
+    if (msg === null) hire.remove(); else document.getElementById('hire-text').textContent = msg;
+  }
+
+  // Banner caption: names the place and the scene on screen, and keeps up as the scene changes.
+  {
+    const root = document.documentElement, when = document.getElementById('cap-when'), auto = document.getElementById('cap-auto');
+    const cap = () => {
+      const s = root.dataset.season, t = root.dataset.tod;
+      when.textContent = s ? ` · ${s}, by ${t === 'night' ? 'night' : 'day'}` : '';
+      const p = window.Scene?.pref?.() || {};
+      auto.hidden = !!(p.season || p.tod);
+    };
+    cap();
+    new MutationObserver(cap).observe(root, { attributes: true, attributeFilter: ['data-season', 'data-tod'] });
   }
 
   // Audience word: "domain experts" is home. One pass through the examples on load,

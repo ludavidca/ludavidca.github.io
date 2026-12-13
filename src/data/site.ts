@@ -37,6 +37,7 @@ export const jobs = [
     url: "https://www.8090.ai/",
     role: "Member of Technical Staff",
     when: "Sep – Dec 2026",
+    where: "San Francisco · Remote",
     d: "Drove the US launch of a global, NYSE-listed eye health company's quoting platform and rebuilt its LLM product matching, cutting quote turnaround from days to hours.",
   },
   {
@@ -44,6 +45,7 @@ export const jobs = [
     url: "https://www.cognichip.ai/",
     role: "Software Engineer Intern",
     when: "Jan – Aug 2026",
+    where: "San Francisco · Remote",
     d: "Shipped Plan Mode in an AI IDE for chip design and re-architected the agent backend into routable LangGraph graphs on AWS.",
   },
   {
@@ -51,6 +53,7 @@ export const jobs = [
     url: "https://www.loblawdigital.co/",
     role: "Software Engineer Intern",
     when: "May – Aug 2025",
+    where: "Toronto",
     d: "Built LLM pipelines mapping ingredients and pricing for 150,000+ products, generating $4M+ a year in vendor-negotiation savings.",
   },
   {
@@ -58,6 +61,7 @@ export const jobs = [
     url: "https://www.loblaw.ca/",
     role: "Software Engineer Intern",
     when: "Sep – Dec 2024",
+    where: "Toronto",
     d: "Built data pipelines for Loblaw's pilot GenAI project and automated a manual reporting workflow, saving 100+ hours a month.",
   },
 ];

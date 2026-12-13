@@ -63,11 +63,14 @@ h2{font-family:var(--font-serif);letter-spacing:-.01em;color:var(--fg);margin:0;
 .xp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.15rem 1rem;padding:.25rem 0;margin-bottom:.6rem}
 .hire{font-size:.86rem}
 .exp{list-style:none;margin:0;padding:0}
-.exp li{margin:0 0 1.1rem}
-.exp .row{line-height:1.5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1rem}
-.exp .co{font-size:.94rem;font-weight:410;color:var(--fg)}
-.exp .when{font-size:.8rem;color:var(--accents-1);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.exp p{margin:.25rem 0 0}
+/* Each role: the company leads, the title follows in body ink, the dates sit quietly on the right.
+   Wide: company · title ........ dates. Narrow: company ... dates, then the title on its own line. */
+.exp li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:.5rem;margin:0 0 1.25rem;line-height:1.5}
+.exp .co{font-size:.94rem;color:var(--fg);justify-self:start}
+.exp .role{font-size:.94rem;font-weight:410;color:var(--text)}
+.exp .role::before{content:"·" / "";margin-right:.5rem;color:var(--accents-1)}
+.exp .when{padding-left:1rem;font-size:.8rem;color:var(--accents-1);white-space:nowrap;font-variant-numeric:tabular-nums}
+.exp p{grid-column:1/-1;margin:.3rem 0 0}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -86,7 +89,10 @@ h2{font-family:var(--font-serif);letter-spacing:-.01em;color:var(--fg);margin:0;
   p{font-size:.88rem}
   .footer{margin-top:.5rem;margin-bottom:0;padding:1.5em 0 1rem;font-size:.76rem}
   h2{font-size:20px}
-  .exp .when{width:100%;margin-top:.1rem}
+  .exp li{grid-template-columns:1fr auto}
+  .exp .when{grid-column:2;grid-row:1;padding-left:.75rem}
+  .exp .role{grid-column:1/-1;grid-row:2;font-size:.88rem}
+  .exp .role::before{content:none}
   .hire{font-size:.8rem}
   .titlebar{gap:.25rem .75rem}
   .titlebar h1,.vhead .name{font-size:26px}

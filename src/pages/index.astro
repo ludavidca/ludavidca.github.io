@@ -32,10 +32,9 @@ import Links from '../components/Links.astro';
     <ul class="exp">
       {jobs.map((j) => (
         <li>
-          <div class="row">
-            <span class="co"><a class="dotted" href={j.url} target="_blank" rel="noopener">{j.co}</a> · {j.role}</span>
-            <span class="when">{j.when}</span>
-          </div>
+          <a class="co dotted" href={j.url} target="_blank" rel="noopener">{j.co}</a>
+          <span class="role">{j.role}</span>
+          <span class="when">{j.when}</span>
           <p>{j.d}</p>
         </li>
       ))}

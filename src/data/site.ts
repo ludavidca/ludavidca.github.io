@@ -37,7 +37,7 @@ export const jobs = [
     url: "https://www.8090.ai/",
     role: "Member of Technical Staff",
     when: "Sep – Dec 2026",
-    d: "Drove the US launch of a global, NYSE-listed eye health company's quoting platform and rebuilt its LLM product matching, cutting quote turnaround from days to hours.",
+    d: "Drove the US launch of a multi-billion-dollar medtech company's quoting platform and rebuilt its LLM product matching, cutting quote turnaround from 2 weeks to half a day.",
   },
   {
     co: "Cognichip AI",
@@ -51,7 +51,7 @@ export const jobs = [
     url: "https://www.loblawdigital.co/",
     role: "Software Engineer Intern",
     when: "May – Aug 2025",
-    d: "Built LLM pipelines mapping ingredients and pricing for 150,000+ products, generating $4M+ a year in vendor-negotiation savings.",
+    d: "Built LLM pipelines mapping ingredients and pricing for 150,000+ products, supporting vendor negotiations worth an estimated $15MM in savings.",
   },
   {
     co: "Loblaw Companies Limited",
